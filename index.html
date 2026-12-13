@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Имам един въпрос ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffb6d5, #ffd6e7, #e8c5ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #713454;
+}
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    animation: float 8s linear infinite;
+    opacity: .7;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.card {
+    position: relative;
+    width: 90%;
+    max-width: 470px;
+    background: rgba(255,255,255,.88);
+    padding: 40px 25px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 50px #c45b8b40;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 30px;
+    color: #e34d91;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.emoji {
+    font-size: 65px;
+    margin: 10px;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.yes {
+    background: #ff5b9c;
+    color: white;
+}
+
+.no {
+    background: #dedede;
+    color: #555;
+}
+
+.buttons {
+    position: relative;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.no {
+    position: absolute;
+    left: 58%;
+    top: 50%;
+}
+
+.hidden {
+    display: none;
+}
+
+#message {
+    font-size: 22px;
+    color: #e34d91;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+
+    <section id="start">
+        <div class="emoji">💌</div>
+        <h1>Имам един много важен въпрос...</h1>
+        <p>Искам да те попитам нещо. Обещаваш ли да отговориш честно? 🥺</p>
+        <button class="yes" onclick="showQuestion()">Добре ❤️</button>
+    </section>
+
+    <section id="question1" class="hidden">
+        <div class="emoji">🥺</div>
+        <h1>Обичаш ли ме?</h1>
+        <p>Помисли добре преди да отговориш! 😂</p>
+
+        <div class="buttons" id="buttons1">
+            <button class="yes" onclick="yesAnswer()">ДА ❤️</button>
+            <button class="no" id="no1">НЕ 💔</button>
+        </div>
+    </section>
+
+    <section id="question2" class="hidden">
+        <div class="emoji">😍</div>
+        <h1>Знаех си!</h1>
+        <p>А сега един много труден въпрос...</p>
+        <p>Кой обича повече? ❤️</p>
+
+        <div class="buttons">
+            <button class="yes" onclick="nextQuestion('Ти си най-влюбеният човек! ❤️')">АЗ 😎</button>
+            <button class="yes" onclick="nextQuestion('Добре, този път ти печелиш! 😂')">ТИ 🥰</button>
+        </div>
+    </section>
+
+    <section id="question3" class="hidden">
+    <div class="emoji">🌹</div>
+    <h1>Искаш ли среща с мен?</h1>
+    <p>Обещавам много прегръдки и целувки! 💋</p>
+
+    <div class="buttons" id="buttons3">
+        <button class="yes" onclick="finalAnswer()">ДААА ❤️</button>
+        <button class="no" id="no3">НЕ 🙄</button>
+    </div>
+</section>
+
+
+<section id="question4" class="hidden">
+    <div class="emoji">😏</div>
+    <h1>Ами тогава я планирай!</h1>
+    <p>Аз чакам поканата... 👀❤️</p>
+
+    <div class="buttons" style="height:130px; flex-direction:column;">
+        <button class="yes" onclick="showLove()">
+            Обещавам да я планирам ❤️
+        </button>
+
+        <button class="no" style="position:static;"
+                onclick="showSection('question5')">
+            Не обещавам 🙄
+        </button>
+    </div>
+</section>
+
+
+<section id="question5" class="hidden">
+    <div class="emoji">😒</div>
+    <h1>Как така не обещаваш?!</h1>
+    <p>Май ще трябва аз да организирам всичко! 😂</p>
+    <button class="yes" onclick="showLove()">
+        Добре де, обещавам! ❤️
+    </button>
+</section>
+
+
+<section id="final" class="hidden">
+    <div class="emoji">💖🥰💖</div>
+    <h1>ОБИЧАМ ТЕ!</h1>
+    <p>Независимо какво натисна, искам да знаеш, че си много специален човек за мен! ❤️</p>
+    <p>Нямам търпение да те видя! 😘</p>
+    <div class="emoji">🌹💋💕</div>
+</section>
+
+    <section id="final" class="hidden">
+        <div class="emoji">💖🥰💖</div>
+        <h1>ОБИЧАМ ТЕ!</h1>
+        <p id="message">Това беше единственият правилен отговор! 😂</p>
+        <p>Ти си най-хубавото нещо, което ми се е случвало. ❤️</p>
+        <div class="emoji">💍🌹😘</div>
+        <p>Край на теста. Целувка! ❤️</p>
+    </section>
+
+</div>
+
+<script>
+
+function showSection(id) {
+    document.querySelectorAll('.card section').forEach(section => {
+        section.classList.add('hidden');
+    });
+
+    document.getElementById(id).classList.remove('hidden');
+}
+
+function showQuestion() {
+    showSection('question1');
+}
+
+function yesAnswer() {
+    showSection('question2');
+}
+
+function nextQuestion(message) {
+    document.getElementById('message').textContent = message;
+    showSection('question3');
+}
+
+
+function finalAnswer() {
+    showSection('question4');
+}
+
+function showLove() {
+    showSection('final');
+    celebrate();
+}
+
+
+// Бягащите бутони
+
+function escapeButton(buttonId) {
+    const button = document.getElementById(buttonId);
+    const area = button.parentElement;
+
+    function moveButton() {
+        const maxX = area.clientWidth - button.offsetWidth;
+        const maxY = area.clientHeight - button.offsetHeight;
+
+        button.style.left = Math.random() * Math.max(0, maxX) + 'px';
+        button.style.top = Math.random() * Math.max(0, maxY) + 'px';
+    }
+
+    button.addEventListener('pointerenter', moveButton);
+
+    button.addEventListener('click', (event) => {
+        event.preventDefault();
+        moveButton();
+    });
+}
+
+escapeButton('no1');
+escapeButton('no3');
+
+// Плаващи сърца
+
+const heartContainer = document.getElementById('hearts');
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = ['❤️', '💗', '💕', '💖', '💘'][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+    heart.style.animationDuration = (5 + Math.random() * 6) + 's';
+
+    heartContainer.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 350);
+
+function celebrate() {
+    for (let i = 0; i < 50; i++) {
+        setTimeout(createHeart, i * 70);
+    }
+}
+
+</script>
+
+</body>
+</html>
